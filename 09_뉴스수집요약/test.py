@@ -37,6 +37,12 @@ async def test():
     print('🎃 organize_news() 후\n',
           "\n".join(f"{category}-{len(news_list)}개" for category, news_list in state.categorized_news.items()))
 
+    from agents.reporter import ReportGeneratorAgent
+    agent = ReportGeneratorAgent()
+    await agent.generate_report(state)
+    print('📙generate_report() 후')
+    print(state.final_report)
+
 if __name__ == "__main__":
     asyncio.run(test())
 

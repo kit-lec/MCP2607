@@ -67,15 +67,46 @@ class ReportGeneratorAgent:
                 # 하나의 카테고리에 30개가 넘는 뉴스가 있다면 너무 길어지니. 이를 제한.
                 display_count = min(len(news_list), Config.NEWS_PER_CATEGORY)
 
-                # 순번 메기면서 뉴스 문자열 생성
+                # 순번 메기면서 뉴스 항목 문자열 생성
                 
-                # 🟨 ToNext
+                news_items_str = "\n".join(
+                    f"""
+#### {i}. {news["title"]}
+- **출처**: {news["source"]}
+- **발행**: {news.get("published_kst", "")}
+- **요약**: {news.get("ai_summary", news["content"])}
+- **링크**: [기사보기]({news["original_url"]})
+                    """
+                    for i, news in enumerate(news_list[:display_count], 1)
+                )
 
+                news_sections.append(f"{section_header}\n{news_items_str}")
 
+        if news_sections:
+            # 각 카테고리 섹션을 구분선(---) 으로 연결
+            reports_parts.append(
+                "## 카테고리별 주요 뉴스\n\n" + "\n\n---\n\n".join(news_sections)
+            )
 
         # 🟪에러로그 생성
+        if state.error_log:
+            errors = "\n".join(f"- {error}" for error in state.error_log)
+            reports_parts.append(f"## 처리중 발생한 오류\n\n{errors}")
 
 
         # 🟪푸터 생성
+        footer = """## 참고사항
+- 이 보고서는 AI(LangGraph + LangChain)를 활용하여 자동으로 생성되었습니다.
+- 뉴스 요약은 OpenAI GPT 모델을 사용하여 작성되었습니다.
+- 카테고리 분류는 AI가 제목과 내용을 분석하여 자동으로 수행했습니다.
+- 상세한 내용은 각 뉴스의 원문 링크를 참조하시기 바랍니다."""
+        reports_parts.append(footer)
+
+        # 🟪최종 보고서 조합
+        state.final_report = "\n\n---\n\n".join(reports_parts)
+        state.messages.append(AIMessage(content="최종 보고서가 생성되었습니다"))
+
+        print(f"[{self.name} 📙보고서 생성 완료]")
+        return state
 
 

@@ -9,4 +9,5 @@ class Config:
 
     # 현재 파일 위치를 기준으로 프로젝트 루트 디렉토리 설정
     ROOT_DIR: str = os.path.dirname(os.path.abspath(__file__))
+    DATA_DIR: str = f"{ROOT_DIR}/data"
 

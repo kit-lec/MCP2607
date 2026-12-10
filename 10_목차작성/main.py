@@ -31,6 +31,7 @@ def main():
             """
             ),
         ],
+        task_history = [],
     )
 
 

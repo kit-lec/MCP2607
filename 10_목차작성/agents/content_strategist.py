@@ -30,11 +30,13 @@ class ContentStrategistAgent:
             이전 대화 내용을 바탕으로 사용자의 요구사항을 분석하고, AI팀이 쓸 책의 세부 목차를 결정한다.
 
             지난 목차가 있다면 그 버전을 사용자의 요구에 맞게 수정하고, 없다면 새로운 목차를 제안한다.
+            목차를 작성하는데 필요한 정보는 "참고 자료" 에 있으므로 활용한다.
             --------------------------------
-            - 지난 목차 {outline}
+            - 지난 목차: {outline}
             --------------------------------
-            - 이전 대화 내용 {messages}
+            - 이전 대화 내용: {messages}
             --------------------------------
+            - 참고 자료: {references}
             """
         )
 
@@ -46,6 +48,7 @@ class ContentStrategistAgent:
         inputs = {
             "messages": messages,
             "outline": outline,
+            "references": state.get("references", {"queries": [], "docs": []})
         }
 
         # 목차 생성

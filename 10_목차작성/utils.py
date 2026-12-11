@@ -14,6 +14,13 @@ def save_state(current_path, state):
     # 작업이력도 함께 저장.
     state_dict["task_history"] = [task.to_dict() for task in state.get("task_history", [])]
 
+    # reference 도 저장
+    references = state.get("references", {"queries": [], "docs": []})
+    state_dict["references"] = {
+        "queries": references["queries"],
+        "docs": [doc.metadata for doc in references["docs"]]
+    }
+
     with open(f"{current_path}/data/state.json", "w", encoding='utf-8') as f:
         json.dump(state_dict, f, indent=4, ensure_ascii=False)
 

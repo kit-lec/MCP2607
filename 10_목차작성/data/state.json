@@ -2,55 +2,221 @@
     "messages": [
         [
             "SystemMessage",
-            "\n            너희 AI들은 사용자의 요구에 맞는 책을 쓰는 작가팀이다.\n            사용자가 사용하는 언어로 대화하라.\n\n            현재시각은 2026-12-10 21:01:17이다.\n\n            "
+            "\n            너희 AI들은 사용자의 요구에 맞는 책을 쓰는 작가팀이다.\n            사용자가 사용하는 언어로 대화하라.\n\n            현재시각은 2026-12-11 21:32:33이다.\n\n            "
         ],
         [
             "HumanMessage",
-            "안녕?"
+            "HYBE와 JYP를 비교하는 책을 쓰자. 우선 검색부터 해"
         ],
         [
             "AIMessage",
-            "[Supervisor] agent='communicator' done=False description='현재 목차가 작성되지 않았으며, 사용자의 요구 및 초점을 명확히 하기 위해 사용자와 의사소통이 필요하다. Communicator를 통해 진행 상황을 설명하고, 사용자로부터 다음 지시를 받는 것이 필요하다.' done_at=''"
+            "[Supervisor] agent='web_search_agent' done=False description='목차 작성을 위한 HYBE와 JYP 비교에 필요한 정보를 웹 검색을 통해 수집한다.' done_at=''"
+        ],
+        [
+            "AIMessage",
+            "[WEB SEARCH AGENT] 다음 질문에 대한 검색 완료: ['HYBE 회사 개요 및 역사', 'JYP 회사 개요 및 역사', 'HYBE 주요 아티스트 및 음악 스타일', 'JYP 주요 아티스트 및 음악 스타일', 'HYBE 경영 전략 및 사업 확장', 'JYP 경영 전략 및 사업 확장', 'HYBE의 시장에서의 위치와 경쟁력', 'JYP의 시장에서의 위치와 경쟁력']"
+        ],
+        [
+            "AIMessage",
+            "[VECTOR SEARCH AGENT] 다음 질문에 대한 검색 완료: ['HYBE 회사 개요 및 역사', 'JYP 회사 개요 및 역사', 'HYBE 주요 아티스트 및 음악 스타일', 'JYP 주요 아티스트 및 음악 스타일', 'HYBE 경영 전략 및 사업 확장', 'JYP 경영 전략 및 사업 확장', 'HYBE의 시장에서의 위치와 경쟁력', 'JYP의 시장에서의 위치와 경쟁력']"
         ],
         [
             "AIMessageChunk",
-            "안녕하세요! AI팀의 커뮤니케이터입니다. 현재 저희 팀은 책의 목차를 작성하는 초기 단계에 있습니다. 사용자님의 요구와 초점을 보다 명확히 파악하기 위해 의견을 듣고 싶습니다. 책에 담고 싶은 주제나 중요한 포인트가 있다면 말씀해 주세요. 그것을 바탕으로 목차를 구성하고자 합니다. 어떻게 도와드릴까요?"
-        ],
-        [
-            "HumanMessage",
-            "HYBE 와 JYP 를 비교하는 책을 써줘"
-        ],
-        [
-            "AIMessage",
-            "[Supervisor] agent='content_strategist' done=False description=\"사용자로부터 책 주제에 대한 명확한 요구사항을 받았습니다. 사용자 요청에 따라 'HYBE와 JYP를 비교하는 책'이라는 주제로 콘텐츠를 전략화하고, 전체 책의 목차를 작성해야 합니다.\" done_at=''"
-        ],
-        [
-            "AIMessage",
-            "[Content Strategist] 목차 작성 완료: "
-        ],
-        [
-            "AIMessageChunk",
-            "안녕하세요! AI팀의 커뮤니케이터입니다. 현재 저희는 \"HYBE와 JYP를 비교하는 책\"의 목차를 완성했습니다. 이 목차는 두 엔터테인먼트 회사의 여러 측면을 깊이 있게 비교할 수 있도록 체계적으로 구성되었습니다.\n\n현재까지 목차는 다음과 같습니다: 회사를 설립과 성장, 아티스트와 성과, 음악 스타일, 글로벌 전략, 경영 철학과 기업 문화, 비즈니스 모델, 미래 전망, 그리고 전문가 인터뷰 등의 부록으로 구성되어 있습니다.\n\n이 내용을 바탕으로 더 추가하고 싶으신 부분이나 수정이 필요하다고 생각되는 부분이 있을까요? 여러분의 의견을 반영해 더욱 완성도 있는 책을 만드는 데 도움을 드리고 싶습니다. 어떤 생각이라도 자유롭게 말씀해 주세요!"
+            "안녕하세요! 현재 AI 팀은 사용자께서 요청하신 HYBE와 JYP의 비교를 위한 책을 집필 중입니다. 우리는 필요한 정보를 수집하기 위해 웹 검색과 데이터 분석을 완료했습니다. 주요 내용으로는 양사의 개요, 역사, 주요 아티스트 및 음악 스타일, 경영 전략과 사업 확장, 그리고 시장 내 위치와 경쟁력 등이 포함되어 있습니다.\n\n앞으로 추가할 자료나 특별히 원하는 내용이 있으시면 말씀해 주세요. 여러분의 의견은 이 책을 더욱 풍성하고 유익하게 만드는 데 큰 도움이 됩니다. 어떤 점에 더 집중하면 좋을까요?"
         ]
     ],
     "task_history": [
         {
-            "agent": "communicator",
+            "agent": "web_search_agent",
             "done": true,
-            "description": "현재 목차가 작성되지 않았으며, 사용자의 요구 및 초점을 명확히 하기 위해 사용자와 의사소통이 필요하다. Communicator를 통해 진행 상황을 설명하고, 사용자로부터 다음 지시를 받는 것이 필요하다.",
-            "done_at": "2026-12-10 21:01:34"
+            "description": "목차 작성을 위한 HYBE와 JYP 비교에 필요한 정보를 웹 검색을 통해 수집한다.",
+            "done_at": "2026-12-11 21:33:48"
         },
         {
-            "agent": "content_strategist",
+            "agent": "vector_search_agent",
             "done": true,
-            "description": "사용자로부터 책 주제에 대한 명확한 요구사항을 받았습니다. 사용자 요청에 따라 'HYBE와 JYP를 비교하는 책'이라는 주제로 콘텐츠를 전략화하고, 전체 책의 목차를 작성해야 합니다.",
-            "done_at": "2026-12-10 21:02:38"
+            "description": "AI팀이 쓸 책의 세부 목차를 결정하기 위한 정보를 벡터 검색을 통해 찾아낸다.  다음 항목이 새로 추가되었다\n: ['HYBE 회사 개요 및 역사', 'JYP 회사 개요 및 역사', 'HYBE 주요 아티스트 및 음악 스타일', 'JYP 주요 아티스트 및 음악 스타일', 'HYBE 경영 전략 및 사업 확장', 'JYP 경영 전략 및 사업 확장', 'HYBE의 시장에서의 위치와 경쟁력', 'JYP의 시장에서의 위치와 경쟁력']",
+            "done_at": "2026-12-11 21:33:51"
         },
         {
             "agent": "communicator",
             "done": true,
             "description": "AI팀의 진행상황을 사용자에게 보고하고, 사용자의 의견을 파악하기 위한 대화를 나눈다",
-            "done_at": "2026-12-10 21:02:41"
+            "done_at": "2026-12-11 21:33:54"
         }
-    ]
+    ],
+    "references": {
+        "queries": [
+            "HYBE 회사 개요 및 역사",
+            "JYP 회사 개요 및 역사",
+            "HYBE 주요 아티스트 및 음악 스타일",
+            "JYP 주요 아티스트 및 음악 스타일",
+            "HYBE 경영 전략 및 사업 확장",
+            "JYP 경영 전략 및 사업 확장",
+            "HYBE의 시장에서의 위치와 경쟁력",
+            "JYP의 시장에서의 위치와 경쟁력"
+        ],
+        "docs": [
+            {
+                "source": "https://moneytoomuch100.tistory.com/entry/BTS%EB%A5%BC-%EB%B0%9C%EA%B5%B4-%ED%95%9C-%ED%95%98%EC%9D%B4%EB%B8%8CHYBE%EC%9D%98-%EC%97%AD%EC%82%AC-%EC%84%A4%EB%A6%BD%EC%9E%90-%EB%AF%B8%EB%9E%98-%EC%A0%84%EB%A7%9D",
+                "title": "BTS를 발굴 한 하이브(HYBE)의 역사, 설립자, 미래 전망"
+            },
+            {
+                "source": "https://moneytoomuch100.tistory.com/entry/BTS%EB%A5%BC-%EB%B0%9C%EA%B5%B4-%ED%95%9C-%ED%95%98%EC%9D%B4%EB%B8%8CHYBE%EC%9D%98-%EC%97%AD%EC%82%AC-%EC%84%A4%EB%A6%BD%EC%9E%90-%EB%AF%B8%EB%9E%98-%EC%A0%84%EB%A7%9D",
+                "title": "BTS를 발굴 한 하이브(HYBE)의 역사, 설립자, 미래 전망"
+            },
+            {
+                "source": "https://simple.wikipedia.org/wiki/Hybe",
+                "title": "Hybe"
+            },
+            {
+                "title": "Hybe: Funding, Team & Investors | Startup Intros",
+                "source": "https://startupintros.com/orgs/hybe"
+            },
+            {
+                "source": "https://shren92.com/entry/하이브-Hybe-회사-성장-과정-아티스트와-음악-활동-영향력",
+                "title": "하이브( Hybe) 회사 성장 과정, 아티스트와 음악 활동, 영향력"
+            },
+            {
+                "title": "JYP엔터테인먼트 (Blame) - 더시드위키",
+                "source": "https://theseed.io/blame/JYP%EC%97%94%ED%84%B0%ED%85%8C%EC%9D%B8%EB%A8%BC%ED%8A%B8?uuid=c8d05750-cf40-4899-9c9b-e71c23a8b2ce"
+            },
+            {
+                "title": "JYP엔터테인먼트 - 더시드위키",
+                "source": "https://theseed.io/w/JYP"
+            },
+            {
+                "source": "https://en.wikipedia.org/wiki/JYP_Entertainment",
+                "title": "JYP Entertainment"
+            },
+            {
+                "source": "https://theseed.io/w/JYP",
+                "title": "JYP엔터테인먼트 - 더시드위키"
+            },
+            {
+                "source": "https://theseed.io/blame/JYP%EC%97%94%ED%84%B0%ED%85%8C%EC%9D%B8%EB%A8%BC%ED%8A%B8?uuid=c8d05750-cf40-4899-9c9b-e71c23a8b2ce",
+                "title": "JYP엔터테인먼트 (Blame) - 더시드위키"
+            },
+            {
+                "source": "https://www.ivisitkorea.com/ko/top-k-pop-entertainment-companies-and-stars",
+                "title": "K-pop 엔터테인먼트 회사 및 스타 톱 10 - IVisitKorea"
+            },
+            {
+                "source": "https://shren92.com/entry/하이브-Hybe-회사-성장-과정-아티스트와-음악-활동-영향력",
+                "title": "하이브( Hybe) 회사 성장 과정, 아티스트와 음악 활동, 영향력"
+            },
+            {
+                "title": "K-pop 엔터테인먼트 회사 및 스타 톱 10 - IVisitKorea",
+                "source": "https://www.ivisitkorea.com/ko/top-k-pop-entertainment-companies-and-stars"
+            },
+            {
+                "title": "케이팝 기획사별 특징, SM vs YG vs JYP vs HYBE",
+                "source": "https://musicstroy.com/entry/%EC%BC%80%EC%9D%B4%ED%8C%9D-%EA%B8%B0%ED%9A%8D%EC%82%AC%EB%B3%84-%ED%8A%B9%EC%A7%95-SM-vs-YG-vs-JYP-vs-HYBE"
+            },
+            {
+                "source": "https://www.britannica.com/money/HYBE-Corp",
+                "title": "HYBE Corp. | History, Business Structure, & Impact on K-Pop | Britannica Money"
+            },
+            {
+                "source": "https://www.pressian.com/pages/articles/38064",
+                "title": "케이팝의 떠오르는 기획사…스타일 JYP, 패밀리 YG"
+            },
+            {
+                "title": "JYP Entertainment Facts for Kids",
+                "source": "https://kids.kiddle.co/JYP_Entertainment"
+            },
+            {
+                "title": "https://jeonboojang.tistory.com/entry/투자자라면-꼭-알아야-할-JYP엔터테인먼트의-모든-것-035900",
+                "source": "https://jeonboojang.tistory.com/entry/투자자라면-꼭-알아야-할-JYP엔터테인먼트의-모든-것-035900"
+            },
+            {
+                "title": "K-pop 엔터테인먼트 회사 및 스타 톱 10 - IVisitKorea",
+                "source": "https://www.ivisitkorea.com/ko/top-k-pop-entertainment-companies-and-stars"
+            },
+            {
+                "source": "https://www.pressian.com/pages/articles/38064",
+                "title": "케이팝의 떠오르는 기획사…스타일 JYP, 패밀리 YG"
+            },
+            {
+                "title": "5권 1호",
+                "source": "https://www.ips.or.kr/file/05-1-3mechanism.pdf"
+            },
+            {
+                "title": "BTS를 발굴 한 하이브(HYBE)의 역사, 설립자, 미래 전망",
+                "source": "https://moneytoomuch100.tistory.com/entry/BTS%EB%A5%BC-%EB%B0%9C%EA%B5%B4-%ED%95%9C-%ED%95%98%EC%9D%B4%EB%B8%8CHYBE%EC%9D%98-%EC%97%AD%EC%82%AC-%EC%84%A4%EB%A6%BD%EC%9E%90-%EB%AF%B8%EB%9E%98-%EC%A0%84%EB%A7%9D"
+            },
+            {
+                "source": "https://m.reportworld.co.kr/business/b3070459",
+                "title": "하이브 HYBE 성공요인과 경영전략,마케팅전략 사례분석 및 하이브를 위한 향후 전략 5가지 제시"
+            },
+            {
+                "title": "HYBE Corp. | History, Business Structure, & Impact on K-Pop | Britannica Money",
+                "source": "https://www.britannica.com/money/HYBE-Corp"
+            },
+            {
+                "source": "https://www.happycampus.com/aiWrite/topicWiki/392508",
+                "title": "하이브(HYBE) 기업 경영 및 마케팅 전략 분석"
+            },
+            {
+                "source": "https://file.alphasquare.co.kr/media/pdfs/company-ir/20180416%ED%9A%8C%EC%82%AC%20%EC%86%8C%EA%B0%9C%20%EB%B0%8F%20%EC%A3%BC%EC%9A%94%20%EC%A0%84%EB%9E%B5%20%EC%84%A4%EB%AA%85(%EC%9D%BC%EB%B3%B8).pdf",
+                "title": "PowerPoint 프레젠테이션"
+            },
+            {
+                "title": "[마케팅] JYP 엔터테인먼트의 마케팅 STP, 그리고 경영일반",
+                "source": "https://www.reportworld.co.kr/other/o8524617"
+            },
+            {
+                "source": "https://www.ips.or.kr/file/05-1-3mechanism.pdf",
+                "title": "5권 1호"
+            },
+            {
+                "title": "PowerPoint 프레젠테이션",
+                "source": "https://file.alphasquare.co.kr/media/pdfs/company-ir/20180416%ED%9A%8C%EC%82%AC%20%EC%86%8C%EA%B0%9C%20%EB%B0%8F%20%EC%A3%BC%EC%9A%94%20%EC%A0%84%EB%9E%B5%20%EC%84%A4%EB%AA%85(%EC%9D%BC%EB%B3%B8).pdf"
+            },
+            {
+                "title": "https://cbsbada.com/34",
+                "source": "https://cbsbada.com/34"
+            },
+            {
+                "source": "https://m.reportworld.co.kr/business/b3070459",
+                "title": "하이브 HYBE 성공요인과 경영전략,마케팅전략 사례분석 및 하이브를 위한 향후 전략 5가지 제시"
+            },
+            {
+                "title": "HYBE 주가 향방 2025~26: 성장 모멘텀과 리스크 로드맵",
+                "source": "https://seo.goover.ai/report/202506/go-public-report-ko-da3509df-6cb2-4fc8-bef5-ecd3c9d096ed-0-0.html"
+            },
+            {
+                "source": "https://m.reportworld.co.kr/business/b3070459",
+                "title": "하이브 HYBE 성공요인과 경영전략,마케팅전략 사례분석 및 하이브를 위한 향후 전략 5가지 제시"
+            },
+            {
+                "title": "<4D6963726F736F667420576F7264202D203233313132375FBFA3C5CDC5D7C0CEB8D5C6AE5FB1E8B1D4BFAC5F46342E646F6378>",
+                "source": "https://securities.miraeasset.com/bbs/download/2118489.pdf?attachmentId=2118489"
+            },
+            {
+                "source": "https://www.happycampus.com/aiWrite/topicWiki/392508",
+                "title": "하이브(HYBE) 기업 경영 및 마케팅 전략 분석"
+            },
+            {
+                "title": "[마케팅] JYP 엔터테인먼트의 마케팅 STP, 그리고 경영일반",
+                "source": "https://www.reportworld.co.kr/other/o8524617"
+            },
+            {
+                "source": "https://www.reportworld.co.kr/other/o7147665",
+                "title": "JYP엔터테인먼트 기업 개요 한류와 JYP의 글로벌 마케팅 전략 JYP 브랜드 가치 및 브랜드마케팅 분석 서비스마케팅 관점에서 본 JYP의 차별화 전략 JYP의 경영전략 및 시장 현황 SWOT 분석을 통한 JYP의"
+            },
+            {
+                "title": "https://m.blog.naver.com/hyva76/223677516741",
+                "source": "https://m.blog.naver.com/hyva76/223677516741"
+            },
+            {
+                "source": "https://m.blog.naver.com/hyva76/223677516741",
+                "title": "https://m.blog.naver.com/hyva76/223677516741"
+            },
+            {
+                "title": "https://m.blog.naver.com/hyva76/223677516741",
+                "source": "https://m.blog.naver.com/hyva76/223677516741"
+            }
+        ]
+    }
 }

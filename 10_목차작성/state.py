@@ -24,4 +24,6 @@ class State(TypedDict):
     #  Task 목록을 저장.  현재 작업하는 내용을 리스트로 추가해 나갈거다.
     task_history: List[Task]
 
+    references: dict  # 벡터검색 결과를 State 에 보관.
+
     
